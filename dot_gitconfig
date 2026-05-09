@@ -1,0 +1,20 @@
+[init]
+	defaultBranch = main
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status -s
+	unstage = reset HEAD -- # git unstage <file>
+	# visual = !gitk
+	ri = rebase -i
+	rs = rebase -i --autosquash
+	fix = commit --fixup
+        ## log alias
+	last = log --stat -1 HEAD
+        lg = log --oneline --decorate --abbrev-commit -n 20
+	lgg = log --oneline --decorate --graph --all
+        ls = log --stat --oneline -n 10
+
+[include]
+	path = ~/.gitconfig.local

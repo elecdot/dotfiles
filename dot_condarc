@@ -1,0 +1,19 @@
+channels:
+  - conda-forge
+  - nodefaults # nodefaults blocks the channels below it, so put it before the defaults channel
+  - defaults
+show_channel_urls: true
+default_channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r
+custom_channels:
+  conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
+  pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud  
+  msys2: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
+# configurations
+channel_priority: strict # flexible, strict: strictly follow the channel order
+auto_activate_base: false
+show_channel_urls: true
+# TODO: This will check and enforce HTTPS security, NOT working under Clash proxy
+#ssl_verify: true # false, true, path/to/certfile: whether verify ssl certificate
