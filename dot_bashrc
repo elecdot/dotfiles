@@ -3,7 +3,7 @@
 # for examples
 
 # use vim as default editor
-export EDITOR=vim
+export EDITOR=nvim
 
 # If not running interactively, don't do anything
 case $- in
