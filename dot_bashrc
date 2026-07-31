@@ -109,19 +109,25 @@ alias l='ls -CF'
 #   sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 
-# [add myself] Add when missing-semester exercise (command-line)
+#### [add myself] Add when missing-semester exercise (command-line)
 # Get my top 10 most used commads
 alias topcmd='history | awk '\''{$1="";print substr($0,2)}'\'' | sort | uniq -c | sort -n | tail -n 10'
 alias pwshc='pwsh.exe -Command'
 alias winexp='explorer.exe'
 alias wstart='pwsh.exe -Command start'
 
-# tmux shortcuts
+#### tmux shortcuts
 alias tmuxa='tmux a -t'
 alias tmuxnew='tmux new -s'
 
-# codex shortcuts
+#### codex shortcuts
 alias cxm='codex --model gpt-5.4-mini'
+
+#### mise
+alias mx='mise exec --'
+alias mr='mise run'
+alias mw='mise which'
+alias ml='mise ls'
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -190,11 +196,6 @@ if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"
 fi
 
-if [ -d "$HOME/.volta" ]; then
-    export VOLTA_HOME="$HOME/.volta"
-    export PATH="$VOLTA_HOME/bin:$PATH"
-fi
-
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
@@ -208,3 +209,5 @@ fi
 
 [ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"
 
+# Activate mise env
+eval "$(mise activate bash)"
